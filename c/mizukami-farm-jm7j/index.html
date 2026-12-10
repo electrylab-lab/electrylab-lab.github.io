@@ -135,12 +135,12 @@ footer a{color:var(--sub);text-decoration:none;letter-spacing:.1em}
 <script>
 // 水上ファーム 様専用（白版）。内容を更新したら UPDATED と ITEMS を書き換える。
 // 状態: done=済 / ask=お返事待ちあり / todo=これから（押すとフォームへ） / later=あとで
-// 農園のこと e56dWO・名刺 WJNvVa は水上ファーム様専用（農園向けの質問）。
+// 基本のこと e56dWO・名刺 WJNvVa は水上ファーム様専用（農園向けの質問）。
 // 個人の携帯番号は公開ページのため下4桁だけ表示する。
 const UPDATED='2026年12月10日';
 const NAME='水上ファーム';
 const ITEMS=[
- {k:'farm',t:'農園のこと',d:'お名前・連絡先・住所など、基本のことだけ（1〜2分）',ic:'shop',big:true,u:'https://tally.so/r/e56dWO',s:'todo'},
+ {k:'basic',t:'基本のこと',d:'どんな名刺か・お名前・連絡先など（1〜2分）',ic:'shop',big:true,u:'https://tally.so/r/e56dWO',s:'todo'},
  {k:'meishi',t:'名刺のこと',d:'載せたい内容や雰囲気の好み。迷ったら「おまかせ」でOK（約3分）',ic:'meishi',big2:true,u:'https://tally.so/r/WJNvVa',s:'todo'},
 ];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
