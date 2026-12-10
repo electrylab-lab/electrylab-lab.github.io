@@ -109,7 +109,7 @@ footer a{color:var(--sub);text-decoration:none;letter-spacing:.1em}
     <h1>水上ファーム <span style="font-size:.6em;letter-spacing:.1em">様</span></h1>
     <div class="jp">ヒアリングシート</div>
     <span class="pl"></span>
-    <p class="lead">名刺づくりのための、かんたんな質問です。<br>①→②の順に、2つとも合わせて5分ほどです。<br>わからないところは空欄のままで大丈夫です。</p>
+    <p class="lead">名刺制作のためのヒアリングです。<br>①→②の順に、合わせて5分ほどでご回答いただけます。<br>おわかりになる範囲で結構です。</p>
     <div class="upd" id="upd"></div>
   </header>
 
@@ -122,7 +122,7 @@ footer a{color:var(--sub);text-decoration:none;letter-spacing:.1em}
   <h2 class="s"><span class="no">02</span>つぎにこちら<span class="en">Step 2</span></h2>
   <div id="grid"></div>
 
-  <div class="flow"><h2>このあとの流れ</h2><ol><li>いただいた内容を確認して、公式LINEかメールでご連絡します</li><li>デザイン案をお送りします</li><li>直したいところを伺って仕上げ、印刷・お届けします</li></ol></div>
+  <div class="flow"><h2>このあとの流れ</h2><ol><li>ご回答内容を確認のうえ、公式LINEまたはメールにてご連絡いたします</li><li>デザイン案をお送りいたします</li><li>修正のご希望を伺って仕上げ、印刷のうえお届けいたします</li></ol></div>
   </div>
   <section id="view" hidden></section>
 
@@ -140,8 +140,8 @@ footer a{color:var(--sub);text-decoration:none;letter-spacing:.1em}
 const UPDATED='2026年12月10日';
 const NAME='水上ファーム';
 const ITEMS=[
- {k:'basic',t:'基本のこと',d:'お名前・連絡先など、どのご依頼にも使う基本の情報（1〜2分）',ic:'shop',big:true,u:'https://tally.so/r/e56dWO',s:'todo'},
- {k:'meishi',t:'名刺のこと',d:'載せたい内容や雰囲気の好み。迷ったら「おまかせ」でOK（約3分）',ic:'meishi',big2:true,u:'https://tally.so/r/WJNvVa',s:'todo'},
+ {k:'basic',t:'基本のこと',d:'お名前・ご連絡先など、ご依頼に共通の基本情報（1〜2分）',ic:'shop',big:true,u:'https://tally.so/r/e56dWO',s:'todo'},
+ {k:'meishi',t:'名刺のこと',d:'載せる内容やデザインのご希望。お迷いの際は「おまかせ」をお選びください（約3分）',ic:'meishi',big2:true,u:'https://tally.so/r/WJNvVa',s:'todo'},
 ];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const url=(f,type)=>f.u+'?'+new URLSearchParams({name:NAME,type,who:'farm'});
@@ -182,7 +182,7 @@ ITEMS.forEach(f=>{
   const tx=document.createElement('span');tx.className='tx';
   const t=document.createElement('span');t.className='t';t.textContent=f.t;
   const d=document.createElement('span');d.className='d';d.textContent=f.d||'';
-  const go=document.createElement('span');go.className='go';go.textContent=f.s==='done'?'回答済み':'答える';
+  const go=document.createElement('span');go.className='go';go.textContent=f.s==='done'?'回答済み':'回答する';
   tx.append(t,d);b.append(ElectryIcon(f.ic),tx,go);
   b.onclick=()=>{ if(has(f)) open_(f); else if(f.u) window.open(url(f,'new'),'_blank','noopener'); };
   (f.big?document.getElementById('big'):document.getElementById('grid')).append(b);
