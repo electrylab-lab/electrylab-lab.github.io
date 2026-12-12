@@ -56,6 +56,7 @@ h2.s .en{font-size:9.5px;color:var(--sub)}
 .step .t{display:block;font-size:15px;font-weight:500;letter-spacing:.08em}
 .step .d{display:block;font-size:11.5px;color:var(--sub);line-height:1.6;margin-top:2px}
 .step .go{flex:none;font-size:11px;letter-spacing:.1em;padding:6px 10px;background:var(--ink);color:var(--paper);white-space:nowrap}
+.step.ask{border-color:var(--ink)}
 .step.done .go{background:transparent;color:var(--sub);border:1px solid var(--line)}
 .step.done::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:var(--prism)}
 .flow{background:var(--paper);border:1px solid var(--line);padding:14px 16px;margin:34px 0 0;font-size:12.5px}
@@ -137,11 +138,44 @@ footer a{color:var(--sub);text-decoration:none;letter-spacing:.1em}
 // 状態: done=済 / ask=お返事待ちあり / todo=これから（押すとフォームへ） / later=あとで
 // 基本のこと e56dWO・名刺 WJNvVa は水上ファーム様専用（農園向けの質問）。
 // 個人の携帯番号は公開ページのため下4桁だけ表示する。
-const UPDATED='2026年12月10日';
+const UPDATED='2026年12月12日';
 const NAME='水上ファーム';
 const ITEMS=[
- {k:'basic',t:'基本のこと',d:'お名前・ご連絡先など、ご依頼に共通の基本情報（1〜2分）',ic:'shop',big:true,u:'https://tally.so/r/e56dWO',s:'todo'},
- {k:'meishi',t:'名刺のこと',d:'載せる内容やデザインのご希望。お迷いの際は「おまかせ」をお選びください（約3分）',ic:'meishi',big2:true,u:'https://tally.so/r/WJNvVa',s:'todo'},
+ {k:'basic',t:'基本のこと',d:'お名前・ご連絡先など、ご依頼に共通の基本情報（1〜2分）',ic:'shop',big:true,u:'https://tally.so/r/e56dWO',s:'done',groups:[
+  ['お名前・ご連絡先',[
+   ['お名前','水上 和也 様'],
+   ['ふりがな','みずかみ かずや'],
+   ['ご連絡方法','LINE'],
+   ['ご住所','北海道美唄市（以下省略）','','公開ページのため一部のみ表示しています'],
+   ['電話番号','末尾 3946','','公開ページのため下4桁のみ表示しています'],
+  ]],
+  ['お仕事',[
+   ['お仕事場','水上ファーム'],
+   ['お仕事','農業'],
+   ['ロゴ','まだない'],
+  ]],
+ ]},
+ {k:'meishi',t:'名刺のこと',d:'載せる内容やデザインのご希望。お迷いの際は「おまかせ」をお選びください（約3分）',ic:'meishi',big2:true,u:'https://tally.so/r/WJNvVa',s:'ask',groups:[
+  ['どんな名刺か',[
+   ['名刺の性格','個人・農園 どちらも半々'],
+   ['人数','1名分'],
+   ['渡す場面','仕事や集まりで人に会ったとき／商談・取引先／お客さん（直売所・イベントなど）'],
+   ['今の名刺','あり（新しく作り直す）'],
+   ['今の名刺の写真','まだいただいていません','ask','お手元の名刺の写真（表裏）があると参考になります'],
+  ]],
+  ['載せる内容',[
+   ['載せるもの','お名前・ふりがな／ローマ字表記／ご本人の電話番号／ご本人のLINE・SNS（QR）／農園名・ロゴ／作物のイラストや写真'],
+   ['ローマ字表記','Kazuya Mizukami でよろしいですか','ask','名前と名字の順番（Mizukami Kazuya など）のご希望があれば教えてください'],
+   ['育てている作物','教えてください','ask','名刺に入れるイラスト・写真の作物です'],
+   ['LINE・SNS','QRにするLINE・SNSを教えてください','ask','LINEのQRコードの画像か、アカウント名をお送りください'],
+   ['農園のロゴ','ロゴがまだないため、作り方をご相談させてください','ask','名刺用に「水上ファーム」の文字をデザインする形か、ロゴから新しく作る形かを選べます'],
+  ]],
+  ['仕様',[
+   ['片面・両面','両面'],
+   ['枚数','ご相談','ask'],
+   ['雰囲気・色・紙','おまかせ'],
+  ]],
+ ]},
 ];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const url=(f,type)=>f.u+'?'+new URLSearchParams({name:NAME,type,who:'farm'});
@@ -151,7 +185,7 @@ document.getElementById('upd').textContent='最終更新　'+UPDATED;
 
 const waits=[];ITEMS.forEach(f=>{(f.rows||[]).forEach(r=>{if(r[2]==='ask')waits.push(f.t+'：'+r[0])});(f.groups||[]).forEach(([g,rs])=>rs.forEach(r=>{if(r[2]==='ask')waits.push(f.t+'：'+g+' '+r[0])}))});
 const w=document.getElementById('wait');
-if(waits.length)w.innerHTML=`<h2><span class="en">Waiting</span>お返事をお待ちしている項目（${waits.length}）</h2><ul>${waits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="memo" style="margin:6px 0 0">黒い枠のアイコンを押すと、くわしく見られます。</p>`;else w.remove();
+if(waits.length)w.innerHTML=`<h2><span class="en">Waiting</span>お返事をお待ちしている項目（${waits.length}）</h2><ul>${waits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="memo" style="margin:6px 0 0">「確認する」を押すと、くわしく見られます。</p>`;else w.remove();
 
 const dlg=document.getElementById('dlg');
 function body_(f){let b=f.rows?f.rows.map(row).join(''):'';
@@ -178,11 +212,11 @@ function route(){
 addEventListener('hashchange',route);
 const BADGE={done:'DONE',ask:'CHECK',todo:'',later:'LATER'};
 ITEMS.forEach(f=>{
-  const b=document.createElement('button');b.type='button';b.className='step'+(f.s==='done'?' done':'');
+  const b=document.createElement('button');b.type='button';b.className='step'+(f.s==='done'||f.s==='ask'?' '+f.s:'');
   const tx=document.createElement('span');tx.className='tx';
   const t=document.createElement('span');t.className='t';t.textContent=f.t;
   const d=document.createElement('span');d.className='d';d.textContent=f.d||'';
-  const go=document.createElement('span');go.className='go';go.textContent=f.s==='done'?'回答済み':'回答する';
+  const go=document.createElement('span');go.className='go';go.textContent=f.s==='done'?'回答済み':f.s==='ask'?'確認する':'回答する';
   tx.append(t,d);b.append(ElectryIcon(f.ic),tx,go);
   b.onclick=()=>{ if(has(f)) open_(f); else if(f.u) window.open(url(f,'new'),'_blank','noopener'); };
   (f.big?document.getElementById('big'):document.getElementById('grid')).append(b);
